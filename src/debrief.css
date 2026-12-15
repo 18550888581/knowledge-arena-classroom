@@ -1,0 +1,59 @@
+.btn.retry-mistakes { color: #ffe1a0; border-color: #b9976380; background: #302a2a; }
+.rcard .retry-mistakes, .review-toolbar .retry-mistakes { margin-left: auto; }
+.review-dialog { width: 77rem; height: 47rem; padding: 1.2rem 1.6rem; }
+.review-dialog.with-trace { grid-template-rows: auto auto auto minmax(0, 1fr); }
+.review-toolbar .btn { font-size: 1rem; min-height: 2.6rem; }
+.review-toolbar .review-people .btn { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; }
+.review-dialog .review-answer { overflow: visible; }
+.with-trace .review-options { grid-template-columns: 1fr 1fr; }
+.with-trace .review-answer summary strong { font-size: 1.26rem; line-height: 1.42; }
+.with-trace :is(.review-options li, .review-explain) { font-size: 1.11rem; }
+.with-trace .review-explain { padding: .35rem 0; }
+.duel-trace {
+  padding: .85rem 1.1rem;
+  background: #0e1928;
+  border-radius: .7rem;
+  border: 1px solid #394962;
+  display: grid;
+  gap: .55rem;
+}
+.duel-trace header, .trace-controls, .trace-event { display: flex; align-items: center; gap: .7rem; }
+.duel-trace header { justify-content: space-between; padding-left: 3.7rem; }
+.duel-trace header b { color: var(--side); font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+.duel-trace header b::before { content: ""; display: inline-block; width: 1.35rem; vertical-align: middle; border-top: .15rem solid; margin-right: .48rem; }
+.duel-trace header b.side-B::before { border-top-style: dashed; }
+.trace-area { display: grid; grid-template-columns: 3rem 1fr; }
+.trace-area > div { display: flex; flex-direction: column; justify-content: space-between; font-size: .86rem; text-align: right; color: var(--muted); }
+.trace-area svg { width: 100%; height: 8.9rem; cursor: pointer; }
+.trace-controls input { flex: 1; accent-color: var(--gold); height: 2rem; cursor: pointer; }
+.trace-controls b { text-align: center; min-width: 7rem; font-variant-numeric: tabular-nums; font-size: 1rem; }
+.trace-event { font-size: 1.02rem; height: 2.3rem; white-space: nowrap; overflow-x: auto; scrollbar-width: thin; }
+.trace-event strong { color: var(--gold); margin-right: .55rem; }
+.trace-event .btn { min-height: 1.95rem; }
+.battle-bottom.manual-review { grid-template-columns: minmax(0,1fr) 7rem; margin: 0 6rem; }
+.manual-review .next-q { background: #f8d999; color: #17120b; flex-direction: column; height: 7rem; padding: .4rem; }
+.manual-review .next-q:hover:not(:disabled) { background: #ffe9bf; }
+.manual-review .qexplain { font-size: 1.17rem; }
+.manual-review .qtimer { visibility: hidden; }
+.rcard h2 { max-width: 19rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.review-feedback {
+  position: absolute;
+  inset: 8% 3% 8% 44%;
+  padding: 1.2rem 1.6rem;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  gap: .6rem;
+  border: 1px solid #f9c57970;
+  border-radius: .85rem;
+  background: #09182bea;
+}
+.review-feedback strong { color: var(--gold); font-size: 1.55rem; }
+.review-feedback p { font-size: 1.33rem; line-height: 1.52; overflow: auto; overflow-wrap: anywhere; }
+.pk-battle .qpanel.long-stem, .pk-battle .qpanel.closed {
+  grid-template-rows: .22rem 1.65rem 6.8rem minmax(0,1fr);
+  gap: .32rem;
+}
+.pk-battle .long-stem .qstem { font-size: 1.34rem; line-height: 1.23; }
+.pk-battle .long-options .qopt { font-size: 1.04rem; padding: .18rem .38rem; }
+.pk-battle .qexplain { font-size: 1.12rem; line-height: 1.37; }

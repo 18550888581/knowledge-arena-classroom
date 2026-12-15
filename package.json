@@ -1,0 +1,46 @@
+{
+  "name": "knowledge-arena",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB \"cross-env ARENA_ENV=dev node --watch server/index.mjs\" \"vite --host 127.0.0.1\"",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.mjs",
+    "init": "node scripts/init.mjs",
+    "questions:validate": "node scripts/validate-questions.mjs",
+    "import:students": "node scripts/import-students.mjs",
+    "import:questions": "node scripts/import-questions.mjs",
+    "backup": "node scripts/backup.mjs",
+    "restore": "node scripts/restore.mjs",
+    "export": "node scripts/export.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "demo": "node scripts/build-demo.mjs",
+    "classroom": "node server/index.mjs --open",
+    "check": "node scripts/check-local.mjs"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "read-excel-file": "^9.3.20"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "concurrently": "^9.2.5",
+    "cross-env": "^10.1.0",
+    "sql.js": "1.17.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  },
+  "license": "MIT"
+}

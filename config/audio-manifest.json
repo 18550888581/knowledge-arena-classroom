@@ -1,0 +1,69 @@
+{
+  "sfx": [
+    {
+      "id": "click",
+      "file": null
+    },
+    {
+      "id": "attack",
+      "file": null
+    },
+    {
+      "id": "ultimate",
+      "file": null
+    },
+    {
+      "id": "hit",
+      "file": null
+    },
+    {
+      "id": "correct",
+      "file": null
+    },
+    {
+      "id": "wrong",
+      "file": null
+    },
+    {
+      "id": "tick",
+      "file": null
+    },
+    {
+      "id": "ready",
+      "file": null
+    },
+    {
+      "id": "lowhp",
+      "file": null
+    },
+    {
+      "id": "combo",
+      "file": null
+    },
+    {
+      "id": "win",
+      "file": null
+    },
+    {
+      "id": "lose",
+      "file": null
+    },
+    {
+      "id": "draw",
+      "file": null
+    }
+  ],
+  "bgm": [
+    {
+      "id": "lobby",
+      "file": null
+    },
+    {
+      "id": "battle",
+      "file": null
+    }
+  ],
+  "heroVoice": {
+    "files": {}
+  }
+}

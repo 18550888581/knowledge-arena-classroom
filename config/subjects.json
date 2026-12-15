@@ -1,0 +1,23 @@
+{
+  "subjects": [
+    { "id": "physics", "name": "物理", "short": "理", "color": "#4fc3f7" },
+    { "id": "chinese", "name": "语文", "short": "文", "color": "#ffb74d" },
+    { "id": "english", "name": "英语", "short": "英", "color": "#81c784" }
+  ],
+  "optional": [
+    { "id": "math", "name": "数学", "short": "数", "color": "#90caf9" },
+    { "id": "chemistry", "name": "化学", "short": "化", "color": "#80cbc4" },
+    { "id": "biology", "name": "生物", "short": "生", "color": "#aed581" },
+    { "id": "history", "name": "历史", "short": "史", "color": "#ffd180" },
+    { "id": "geography", "name": "地理", "short": "地", "color": "#4dd0e1" },
+    { "id": "politics", "name": "政治", "short": "政", "color": "#ff8a80" },
+    { "id": "ethics", "name": "道德与法治", "short": "道", "color": "#ffab91" },
+    { "id": "science", "name": "科学", "short": "科", "color": "#b39ddb" },
+    { "id": "technology", "name": "信息科技", "short": "信", "color": "#81d4fa" }
+  ],
+  "legacy": [
+    { "id": "classical", "name": "文言文", "short": "文", "color": "#ffb74d", "mergedInto": "chinese" },
+    { "id": "dictation", "name": "古诗文默写", "short": "默", "color": "#f4b9af", "mergedInto": "chinese" }
+  ],
+  "all": { "id": "all", "name": "全科挑战", "short": "全", "color": "#ce93d8" }
+}

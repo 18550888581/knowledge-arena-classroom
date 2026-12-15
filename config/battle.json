@@ -1,0 +1,20 @@
+{
+  "ruleVersion": "1.0.1",
+  "pk": {
+    "readyMs": 3000,
+    "questionTimeMs": 12000,
+    "followupMs": 4000,
+    "matchTimeMs": 90000,
+    "resolutionMs": 2600,
+    "chargeNeeded": 3,
+    "ultimateMultiplier": 2
+  },
+  "solo": {
+    "campaign": { "enemyHp": 100, "totalTimeMs": 180000, "questionTimeMs": 12000, "resolutionCorrectMs": 900, "resolutionWrongMs": 2400, "readyMs": 2500 },
+    "timed": { "totalTimeMs": 60000, "questionTimeMs": 12000, "resolutionCorrectMs": 450, "resolutionWrongMs": 1500, "readyMs": 2500 },
+    "review": { "maxQuestions": 10, "resolutionCorrectMs": 900, "resolutionWrongMs": 2400, "readyMs": 1500 },
+    "chargeNeeded": 3,
+    "ultimateMultiplier": 2
+  },
+  "keymap": { "A": ["q", "w", "a", "s"], "B": ["u", "i", "j", "k"] }
+}

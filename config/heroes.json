@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "types": [
+    { "id": "attack", "name": "进攻型", "maxHp": 80, "attackDamage": 20, "ultimateMultiplier": 2, "color": "#ff5252", "tagline": "高攻低血" },
+    { "id": "balance", "name": "平衡型", "maxHp": 120, "attackDamage": 15, "ultimateMultiplier": 2, "color": "#ffca28", "tagline": "攻守兼备" },
+    { "id": "defense", "name": "防御型", "maxHp": 180, "attackDamage": 10, "ultimateMultiplier": 2, "color": "#42a5f5", "tagline": "稳扎稳打" }
+  ],
+  "heroes": [
+    { "id": "libai", "name": "李白", "typeId": "attack", "palette": ["#26c6da", "#1a237e"], "emblem": "sword", "enabled": true },
+    { "id": "hanxin", "name": "韩信", "typeId": "attack", "palette": ["#ef5350", "#311b92"], "emblem": "spear", "enabled": true },
+    { "id": "yao", "name": "星河", "typeId": "attack", "palette": ["#ab47bc", "#4a148c"], "emblem": "star", "enabled": true },
+    { "id": "zhugeliang", "name": "诸葛亮", "typeId": "attack", "palette": ["#7e57c2", "#1a237e"], "emblem": "fan", "enabled": true },
+    { "id": "sunwukong", "name": "孙悟空", "typeId": "balance", "palette": ["#ffb300", "#bf360c"], "emblem": "staff", "enabled": true },
+    { "id": "houyi", "name": "后羿", "typeId": "balance", "palette": ["#ffa726", "#e65100"], "emblem": "bow", "enabled": true },
+    { "id": "lvbu", "name": "吕布", "typeId": "balance", "palette": ["#d32f2f", "#212121"], "emblem": "halberd", "enabled": true },
+    { "id": "kai", "name": "青锋", "typeId": "balance", "palette": ["#ffd54f", "#6d4c41"], "emblem": "blade", "enabled": true },
+    { "id": "lianpo", "name": "廉颇", "typeId": "defense", "palette": ["#5c6bc0", "#263238"], "emblem": "hammer", "enabled": true },
+    { "id": "chengyaojin", "name": "程咬金", "typeId": "defense", "palette": ["#66bb6a", "#1b5e20"], "emblem": "axe", "enabled": true },
+    { "id": "zhangfei", "name": "张飞", "typeId": "defense", "palette": ["#8d6e63", "#3e2723"], "emblem": "serpent", "enabled": true },
+    { "id": "niumo", "name": "金牛", "typeId": "defense", "palette": ["#29b6f6", "#01579b"], "emblem": "horn", "enabled": true }
+  ]
+}

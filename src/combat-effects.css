@@ -1,0 +1,257 @@
+.combat-effects {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.strike {
+  position: absolute;
+  inset: 0;
+  --source-x: 23%;
+  --target-x: 77%;
+  --direction: 1;
+  --side-light: #52bfff;
+  --energy: color-mix(in srgb, var(--fx) 65%, var(--side-light));
+  --light: color-mix(in srgb, var(--energy) 40%, #fff7df);
+  --cut-height: 1.8rem;
+  --ring-size: 8.1rem;
+}
+.strike.from-B {
+  --source-x: 77%;
+  --target-x: 23%;
+  --direction: -1;
+  --side-light: #ff8977;
+}
+.strike[data-hero-type="attack"] { --cut-height: 1.5rem; }
+.strike[data-hero-type="defense"] { --cut-height: 2.3rem; --ring-size: 9.2rem; }
+.strike.ultimate {
+  --cut-height: 4.9rem;
+  --ring-size: 13.5rem;
+  --light: #fff0b6;
+}
+
+.strike-direction { position: absolute; inset: 0; transform: scaleX(var(--direction)); }
+.strike-path { position: absolute; top: 53%; left: 23%; width: 54%; }
+.strike-trail {
+  position: absolute;
+  top: calc(-.5 * var(--cut-height));
+  width: 100%;
+  height: var(--cut-height);
+  transform-origin: left center;
+  background: linear-gradient(90deg, transparent, var(--energy) 24%, var(--light) 76%, #fffdf1);
+  clip-path: polygon(0 73%, 45% 44%, 85% 24%, 100% 0, 92% 47%, 100% 75%, 72% 64%, 36% 80%);
+  animation: strike-trail calc(var(--travel) + 220ms) var(--launch) ease-out both;
+}
+.ultimate .strike-trail {
+  background: linear-gradient(90deg, transparent, var(--energy) 18%, #ffa64b 57%, var(--light) 87%, #fffdf5);
+  clip-path: polygon(0 56%, 27% 34%, 55% 39%, 77% 13%, 100% 0, 91% 44%, 100% 75%, 74% 70%, 52% 92%, 19% 71%);
+}
+.strike-tracer {
+  position: absolute;
+  inset: 0;
+  animation: strike-travel var(--travel) var(--launch) cubic-bezier(.4,.05,.68,1) both;
+}
+.strike-head {
+  position: absolute;
+  right: 100%;
+  width: 7.4rem;
+  height: calc(var(--cut-height) * 2);
+  transform: translate(28%, -56%) rotate(-12deg);
+  border-radius: 48%;
+  background: radial-gradient(ellipse at 76% 54%, #fffbed 0 12%, var(--light) 25%, var(--energy) 44%, transparent 70%);
+  filter: drop-shadow(0 0 .6rem var(--energy));
+}
+.strike-head::after {
+  content: "";
+  position: absolute;
+  inset: 12% 2% 5% 36%;
+  border-right: .26rem solid var(--light);
+  border-radius: 50%;
+}
+.ultimate .strike-head { width: 12.5rem; height: 6.5rem; }
+.ultimate .strike-head::after { border-right: .42rem solid #fff7d6; box-shadow: .3rem 0 1rem #ffda81; }
+
+.strike-impact {
+  position: absolute;
+  left: var(--target-x);
+  top: 53%;
+  width: var(--ring-size);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.strike-impact > span { position: absolute; }
+.impact-ring {
+  inset: 0;
+  border: .16rem solid var(--light);
+  box-shadow: 0 0 1rem var(--energy), inset 0 0 1.2rem var(--energy);
+  border-radius: 50%;
+  animation: impact-ring 470ms var(--impact) ease-out both;
+}
+.impact-ring.second {
+  inset: 12%;
+  border-color: var(--energy);
+  border-style: dashed;
+  animation-delay: calc(var(--impact) + 55ms);
+}
+.ultimate .impact-ring { border-width: .24rem; animation-duration: 570ms; }
+.impact-core {
+  inset: 5%;
+  background: radial-gradient(circle, #fff9d8 8%, var(--light) 26%, var(--energy) 55%, transparent 70%);
+  clip-path: polygon(50% 0, 57% 33%, 87% 13%, 68% 44%, 100% 50%, 67% 57%, 88% 88%, 57% 68%, 50% 100%, 43% 68%, 13% 88%, 32% 57%, 0 50%, 33% 43%, 13% 13%, 43% 33%);
+  animation: impact-core 290ms var(--impact) ease-out both;
+}
+.impact-spark {
+  top: calc(50% - .12rem);
+  left: 50%;
+  width: 1.35rem;
+  height: .24rem;
+  border-radius: 100% 30% 30% 100%;
+  background: linear-gradient(90deg, transparent, var(--energy), var(--light));
+  box-shadow: .2rem 0 .6rem var(--energy);
+  transform-origin: left center;
+  animation: impact-spark 450ms var(--impact) cubic-bezier(.14,.72,.25,1) both;
+}
+.ultimate .impact-spark { width: 2.2rem; height: .35rem; animation-duration: 570ms; }
+.strike-value {
+  position: absolute;
+  top: 41%;
+  left: var(--target-x);
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.strike-value b {
+  display: block;
+  color: #fcf4e3;
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 .1rem .32rem #080e17, 0 0 1rem var(--energy);
+  -webkit-text-stroke: .055rem #172539;
+  animation: strike-value 710ms var(--impact) ease-out both;
+}
+.ultimate .strike-value b { color: #ffe39d; font-size: 4.25rem; text-shadow: 0 .12rem .36rem #341708, 0 0 1.55rem #ff943a; }
+
+.ultimate-light {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at var(--source-x) 54%, var(--energy), transparent 43%),
+    radial-gradient(ellipse at var(--target-x) 56%, #ffba61b3, transparent 36%),
+    linear-gradient(180deg, #060b16e6, #10172bae 45%, #060b16f2);
+  animation: ultimate-light 960ms ease-out both;
+}
+.ultimate-card {
+  position: absolute;
+  top: 9%;
+  left: 27%;
+  width: 46%;
+  height: 40%;
+  min-height: 4.4rem;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  border-block: .13rem solid #ffe1a3;
+  background: linear-gradient(120deg, #261a21, #162339);
+  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+  animation: ultimate-card 870ms ease-out both;
+}
+.ultimate-card .hero-art {
+  position: absolute;
+  inset: 0 0 0 28%;
+  width: 72%;
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent, #000 28%);
+}
+.ultimate-card .art-missing { display: none; }
+.ultimate-caption {
+  position: relative;
+  width: fit-content;
+  margin-inline-start: 9%;
+  padding-block: .1rem .18rem;
+  color: #fff4df;
+  text-shadow: 0 .15rem .6rem #100b11;
+}
+.ultimate-caption span { display: flex; align-items: center; gap: .35rem; color: #ffe19b; font-size: .96rem; font-weight: 800; letter-spacing: .14em; }
+.ultimate-caption b { display: block; font-size: 2.62rem; font-weight: 900; line-height: 1.15; }
+
+.charge-halo, .combo-float {
+  position: absolute;
+  left: 23%;
+}
+.charge-halo.on-B, .combo-float.on-B { left: 77%; }
+.charge-halo {
+  width: 15.5rem;
+  aspect-ratio: 1;
+  top: 54%;
+  margin: -7.75rem 0 0 -7.75rem;
+  border: .18rem solid #ffe4a3;
+  box-shadow: 0 0 1.2rem #ffc26c88, inset 0 0 1.2rem #ffc26c60;
+  border-radius: 50%;
+  animation: impact-ring 900ms ease-out both;
+}
+.combo-float {
+  top: 8%;
+  margin-left: -2.3rem;
+  padding: .27rem .6rem;
+  border: 1px solid #efc47a9e;
+  border-radius: .34rem;
+  background: #201722e8;
+  color: #ffe6aa;
+  white-space: nowrap;
+  font-size: .99rem;
+  font-weight: 800;
+  animation: combo-float 900ms ease-out both;
+}
+
+@keyframes strike-trail {
+  0% { opacity: 0; transform: scaleX(.04) skewY(-2deg); }
+  48% { opacity: .97; transform: scaleX(1) skewY(0); }
+  100% { opacity: 0; transform: scaleX(1) scaleY(.25); }
+}
+@keyframes strike-travel {
+  0% { opacity: 0; transform: translateX(0); }
+  18%, 87% { opacity: 1; }
+  100% { opacity: .2; transform: translateX(100%); }
+}
+@keyframes impact-ring {
+  0% { opacity: .8; transform: scale(.22); }
+  48% { opacity: .58; }
+  100% { opacity: 0; transform: scale(1.54); }
+}
+@keyframes impact-core {
+  0% { opacity: .98; transform: scale(.45) rotate(-12deg); }
+  100% { opacity: 0; transform: scale(1.45) rotate(22deg); }
+}
+@keyframes impact-spark {
+  0% { opacity: 1; transform: rotate(var(--angle)) translateX(.4rem) scaleX(.28); }
+  100% { opacity: 0; transform: rotate(var(--angle)) translateX(var(--distance)) scaleX(1.4); }
+}
+@keyframes strike-value {
+  0% { opacity: 0; transform: translateY(.35rem) scale(.6); }
+  19% { opacity: 1; transform: translateY(-.15rem) scale(1.16); }
+  58% { opacity: 1; transform: translateY(-.85rem) scale(1); }
+  100% { opacity: 0; transform: translateY(-2rem) scale(.95); }
+}
+@keyframes ultimate-light {
+  0%, 100% { opacity: 0; }
+  27%, 58% { opacity: .68; }
+}
+@keyframes ultimate-card {
+  0% { opacity: 0; transform: translateX(calc(-14% * var(--direction))) scale(.87); }
+  22%, 68% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateX(calc(7% * var(--direction))) scale(.96); }
+}
+@keyframes combo-float {
+  0% { opacity: 0; transform: translateY(.5rem); }
+  18%, 64% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-.7rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strike-direction, .strike-impact, .ultimate-light, .charge-halo { display: none; }
+  .strike-value b, .ultimate-card, .combo-float { animation: none; }
+  .ultimate-card { left: 36%; width: 28%; height: 25%; }
+}
